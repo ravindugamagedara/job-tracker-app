@@ -4,10 +4,13 @@ require('dotenv').config();
 
 const pool = require('./config/db');
 const app = express();
+const authRoutes = require('./routes/authRoutes');
 
 // Middleware
 app.use(cors()); // Frontend requests allow
 app.use(express.json()); // for JSON data read
+
+app.use('/api/auth', authRoutes); // Auth routes
 
 
 app.get('/api/health', async (req, res) => {
